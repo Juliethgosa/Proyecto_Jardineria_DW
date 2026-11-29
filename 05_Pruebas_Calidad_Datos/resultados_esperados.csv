@@ -1,0 +1,51 @@
+﻿id,dimension,prueba,esperado,obtenido_simulacion,resultado
+C01,Completitud,Hechos con alguna clave sustituta vacia o en cero,0,0,PASS
+C02,Completitud,"Hechos con cantidad, precio o total vacios",0,0,PASS
+C03,Completitud,Productos sin codigo o sin nombre,0,0,PASS
+C04,Completitud,Clientes sin nombre o sin ciudad,0,0,PASS
+C05,Completitud,Empleados sin nombre completo o sin oficina,0,0,PASS
+C06,Completitud,"Textos vacios guardados como '' en productos, clientes y empleados (deben ser NULL)",0,0,PASS
+U01,Unicidad,ID_detalle_pedido repetido en la tabla de hechos,0,0,PASS
+U02,Unicidad,ID_producto repetido en Dim_Producto,0,0,PASS
+U03,Unicidad,CodigoProducto repetido en Dim_Producto,0,0,PASS
+U04,Unicidad,ID_cliente repetido en Dim_Cliente,0,0,PASS
+U05,Unicidad,Clientes repetidos por nombre en Dim_Cliente,0,0,PASS
+U06,Unicidad,ID_empleado repetido en Dim_Empleado,0,0,PASS
+U07,Unicidad,Estados repetidos en Dim_Estado_Pedido,0,0,PASS
+U08,Unicidad,Fechas repetidas en Dim_Tiempo,0,0,PASS
+R01,Integridad referencial,Hechos cuyo SK_Tiempo no existe en Dim_Tiempo,0,0,PASS
+R02,Integridad referencial,Hechos cuyo SK_Producto no existe en Dim_Producto,0,0,PASS
+R03,Integridad referencial,Hechos cuyo SK_Cliente no existe en Dim_Cliente,0,0,PASS
+R04,Integridad referencial,Hechos cuyo SK_Empleado no existe en Dim_Empleado,0,0,PASS
+R05,Integridad referencial,Hechos cuyo SK_Estado no existe en Dim_Estado_Pedido,0,0,PASS
+R06,Integridad referencial,Lineas de detalle (Staging) sin pedido,0,0,PASS
+R07,Integridad referencial,Lineas de detalle (Staging) sin producto,0,0,PASS
+R08,Integridad referencial,Pedidos (Staging) sin cliente,0,0,PASS
+R09,Integridad referencial,Clientes (Staging) sin empleado representante,0,0,PASS
+V01,Validez,Hechos con cantidad menor o igual a 0,0,0,PASS
+V02,Validez,Hechos con precio_unidad menor o igual a 0,0,0,PASS
+V03,Validez,Productos con precio_venta menor que precio_proveedor (venta con perdida),0,0,PASS
+V04,Validez,Productos con precio_venta menor o igual a 0,0,0,PASS
+V05,Validez,Clientes con limite de credito negativo,0,0,PASS
+V06,Validez,"Estados de pedido fuera de la lista (Entregado, Pendiente, Rechazado)",0,0,PASS
+V07,Validez,Paises fuera de la lista estandar (clientes y oficinas),0,0,PASS
+V08,Validez,"Meses, trimestres o semestres fuera de rango en Dim_Tiempo",0,0,PASS
+V09,Validez,SK_Tiempo que no coincide con la fecha (aaaammdd),0,0,PASS
+V10,Validez,Calendario con dias faltantes (dias esperados menos dias cargados),0,0,PASS
+K01,Exactitud,Hechos donde total_linea es diferente de cantidad x precio_unidad,0,0,PASS
+K02,Consistencia,Diferencia de filas: Fact_Ventas menos detalle_pedido del origen,0,0,PASS
+K03,Consistencia,Diferencia de unidades: Fact_Ventas menos origen,0,0,PASS
+K04,Consistencia,Diferencia de ventas: Fact_Ventas menos origen,0,0.0,PASS
+K05,Consistencia,Diferencia de filas: Dim_Producto menos producto del origen,0,0,PASS
+K06,Consistencia,Diferencia de filas: Dim_Cliente menos clientes distintos del origen,0,0,PASS
+K07,Consistencia,Diferencia de filas: Dim_Empleado menos empleado del origen,0,0,PASS
+K08,Consistencia,"Diferencia de ventas por categoria (DM contra origen), categorias con diferencia",0,0,PASS
+K09,Consistencia,Categorias con mas de una descripcion en Dim_Producto,0,0,PASS
+T01,Calidad de texto,Textos con caracteres daniados (ej. A con tilde seguida de simbolo raro),0,0,PASS
+T02,Calidad de texto,Nombres de producto con barra invertida,0,0,PASS
+T03,Calidad de texto,"Textos con espacios al inicio, al final o dobles (producto y cliente)",0,0,PASS
+B01,Regla de negocio (informativa),Pedidos del origen sin lineas de detalle (no generan ventas),13,13,ADVERTENCIA (esperada)
+B02,Regla de negocio (informativa),Pedidos del origen con fecha esperada anterior a la fecha del pedido,4,4,ADVERTENCIA (esperada)
+B03,Regla de negocio (informativa),Combinaciones pedido + numero_linea repetidas en el detalle del origen,15,15,ADVERTENCIA (esperada)
+B04,Regla de negocio (informativa),Productos que nunca se vendieron,129,129,ADVERTENCIA (esperada)
+B05,Regla de negocio (informativa),Categorias sin ninguna venta,1,1,ADVERTENCIA (esperada)
